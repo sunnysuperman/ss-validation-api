@@ -12,8 +12,6 @@ import java.lang.annotation.Target;
 @Documented
 @Target({ FIELD, METHOD, PARAMETER })
 @Retention(RetentionPolicy.RUNTIME)
+@Conversion
 public @interface SetNull {
-
-	String message() default "";
-
 }
