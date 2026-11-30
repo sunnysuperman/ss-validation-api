@@ -21,6 +21,5 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 @Conversion
 public @interface TrimToNull {
-
-	String message() default "";
+    String message() default "";
 }

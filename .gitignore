@@ -22,3 +22,6 @@ __*
 
 # virtual machine crash logs
 hs_err_pid*
+
+# local SonarQube credentials
+/assets/quality/sonar/sonar-local.properties

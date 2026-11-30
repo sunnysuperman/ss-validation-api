@@ -21,19 +21,18 @@ import jakarta.validation.Payload;
 @Repeatable(AtLeastOneNotBlank.List.class)
 @Constraint(validatedBy = AtLeastOneNotBlankValidator.class)
 public @interface AtLeastOneNotBlank {
+    String message() default "至少填写一个字段";
 
-	String message() default "至少填写一个字段";
+    Class<?>[] groups() default {};
 
-	Class<?>[] groups() default {};
+    Class<? extends Payload>[] payload() default {};
 
-	Class<? extends Payload>[] payload() default {};
+    String[] fields();
 
-	String[] fields();
-
-	@Documented
-	@Target({ ElementType.TYPE, ElementType.ANNOTATION_TYPE })
-	@Retention(RetentionPolicy.RUNTIME)
-	@interface List {
-		AtLeastOneNotBlank[] value();
-	}
+    @Documented
+    @Target({ ElementType.TYPE, ElementType.ANNOTATION_TYPE })
+    @Retention(RetentionPolicy.RUNTIME)
+    @interface List {
+        AtLeastOneNotBlank[] value();
+    }
 }

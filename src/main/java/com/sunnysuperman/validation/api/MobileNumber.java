@@ -15,17 +15,16 @@ import jakarta.validation.Payload;
 @Constraint(validatedBy = MobileNumberConstraintValidator.class)
 @Conversion
 @Target({ ElementType.ANNOTATION_TYPE, ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER,
-		ElementType.TYPE_USE })
+        ElementType.TYPE_USE })
 @Retention(RetentionPolicy.RUNTIME)
 public @interface MobileNumber {
+    String message() default "not a valid phone number";
 
-	String message() default "not a valid phone number";
+    Class<?>[] groups() default {};
 
-	Class<?>[] groups() default {};
+    Class<? extends Payload>[] payload() default {};
 
-	Class<? extends Payload>[] payload() default {};
+    boolean allowEmpty() default false;
 
-	boolean allowEmpty() default false;
-
-	String format() default "";
+    String format() default "";
 }
