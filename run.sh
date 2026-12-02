@@ -25,7 +25,7 @@ configure_java() {
     if [[ -n "${PROJECT_JAVA_HOME:-}" ]]; then
         JAVA_HOME=$PROJECT_JAVA_HOME
     elif [[ -z "${JAVA_HOME:-}" && -x /usr/libexec/java_home ]]; then
-        if ! JAVA_HOME=$(/usr/libexec/java_home -F -v 25 2>/dev/null ||
+        if ! JAVA_HOME=$(/usr/libexec/java_home -F -v 17 2>/dev/null ||
                          /usr/libexec/java_home -F 2>/dev/null); then
             printf '找不到 JDK，请设置 PROJECT_JAVA_HOME。\n' >&2
             return 1
