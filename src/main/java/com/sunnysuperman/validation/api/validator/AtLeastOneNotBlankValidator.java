@@ -78,8 +78,7 @@ public final class AtLeastOneNotBlankValidator implements ConstraintValidator<At
         if (value instanceof Map<?, ?>) {
             return !((Map<?, ?>) value).isEmpty();
         }
-        if (value instanceof Optional<?>) {
-            Optional<?> optional = (Optional<?>) value;
+        if (value instanceof Optional<?> optional) {
             return optional.isPresent() && hasContent(optional.get());
         }
         if (value.getClass().isArray()) {

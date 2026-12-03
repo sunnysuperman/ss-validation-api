@@ -1,0 +1,26 @@
+{
+  "name": "ss-validation-api",
+  "javaProfile": "Sonar way comprehensive",
+  "conditions": [
+    {
+      "metric": "new_violations",
+      "op": "GT",
+      "error": "0"
+    },
+    {
+      "metric": "violations",
+      "op": "GT",
+      "error": "0"
+    },
+    {
+      "metric": "new_duplicated_lines_density",
+      "op": "GT",
+      "error": "3"
+    },
+    {
+      "metric": "new_security_hotspots_reviewed",
+      "op": "LT",
+      "error": "100"
+    }
+  ]
+}

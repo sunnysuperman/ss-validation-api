@@ -24,7 +24,7 @@ public final class MobileNumberConstraintValidator implements ConstraintValidato
 
     @Override
     public boolean isValid(CharSequence value, ConstraintValidatorContext context) {
-        if (value == null || value.length() == 0) {
+        if (value == null || value.isEmpty()) {
             return allowEmpty;
         }
         String text = value.toString();
